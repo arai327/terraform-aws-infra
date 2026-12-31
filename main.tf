@@ -25,9 +25,10 @@ resource "aws_instance" "web" {
     network_interface_id = aws_network_interface.web.id
     device_index         = 0
   }
-  user_data = file("wordpress.sh")
+  user_data = file("${path.module}/wordpress.sh")
   tags = {
-    Name = "web"
+    Name = "web",
+    ManageBy = "HCP Terraform"
   }
 }
 
